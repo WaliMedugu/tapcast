@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_tracker_label">Tapcast tap tracking</string>
+    <string name="tap_tracker_summary">Lets auto-zoom follow your taps while you record.</string>
+    <string name="tap_tracker_description">While a Tapcast recording is running, this notes where on the screen you tap so the editor can zoom in on those spots automatically. Taps are only recorded during a recording, are saved next to that recording on this phone, and are never sent anywhere.</string>
+</resources>

@@ -1,0 +1,29 @@
+name: Bug report
+description: Something doesn't work the way it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: Galaxy S24, Android 15
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tapcast version
+      description: Settings → Version
+      placeholder: 1.0.0
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or recordings
+      description: Optional. Please remove anything private first.
