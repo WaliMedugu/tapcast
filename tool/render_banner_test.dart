@@ -1,4 +1,5 @@
-// Renders the README banner and social preview (docs/banner.png, 1280x640).
+// Renders the README banner (docs/banner.png, 1280x640) and the Play Store
+// feature graphic and icon (fastlane/metadata/android/en-US/images).
 // Run: flutter test tool/render_banner_test.dart
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -115,11 +116,7 @@ void _phone(Canvas c) {
       Paint()..color = const Color(0xFF141413).withValues(alpha: 0.6));
 }
 
-void main() {
-  test('render banner', () async {
-    await _loadFigtree();
-    final recorder = ui.PictureRecorder();
-    final c = Canvas(recorder);
+void _paintBanner(Canvas c) {
     c.drawRect(
         const Rect.fromLTWH(0, 0, _w, _h),
         Paint()
@@ -148,11 +145,38 @@ void main() {
       x += _chip(c, label, Offset(x, 480)) + 12;
     }
     _phone(c);
+}
 
-    final image = await recorder.endRecording().toImage(_w.toInt(), _h.toInt());
-    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    final file = File('docs/banner.png');
-    await file.parent.create(recursive: true);
-    await file.writeAsBytes(bytes!.buffer.asUint8List());
+Future<void> _save(int w, int h, void Function(Canvas) paint, String path) async {
+  final recorder = ui.PictureRecorder();
+  paint(Canvas(recorder));
+  final image = await recorder.endRecording().toImage(w, h);
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+  final file = File(path);
+  await file.parent.create(recursive: true);
+  await file.writeAsBytes(bytes!.buffer.asUint8List());
+}
+
+const _store = 'fastlane/metadata/android/en-US/images';
+
+void main() {
+  test('render banner and store graphics', () async {
+    await _loadFigtree();
+    await _save(_w.toInt(), _h.toInt(), _paintBanner, 'docs/banner.png');
+    // Play feature graphic: 1024x500, the banner scaled to fit.
+    await _save(1024, 500, (c) {
+      c.translate(0, -6);
+      c.scale(0.8);
+      _paintBanner(c);
+    }, '$_store/featureGraphic.png');
+    // Play icon: 512x512 full-bleed square (Play applies its own rounded mask).
+    await _save(512, 512, (c) {
+      c.drawRect(
+          const Rect.fromLTWH(0, 0, 512, 512),
+          Paint()
+            ..shader = ui.Gradient.linear(Offset.zero, const Offset(512, 512),
+                [const Color(0xFF3A3937), brandInk]));
+      const LogoPainter(withBackground: false, foregroundScale: 0.86).paint(c, const Size(512, 512));
+    }, '$_store/icon.png');
   });
 }

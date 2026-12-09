@@ -1,0 +1,6 @@
+First release on Google Play.
+• Auto zoom on every tap with smooth spring motion
+• Phone mockups, wallpapers and video backgrounds
+• Tap effects, pointer and webcam bubble
+• Trim, split, speed and volume
+• Export up to 4K 60 fps, no watermark

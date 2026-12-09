@@ -37,7 +37,6 @@ that work on the phone in a minute.
 - Screen + microphone recording with countdown, pause and resume
 - Front-camera webcam bubble recorded alongside the screen
 - Tap tracking (optional accessibility service) records where you touch
-- Drop a *Zoom here* marker from the notification while recording
 - Stop from the notification and land straight in the editor
 - Doesn't stop the music or audio that is already playing
 
@@ -84,7 +83,8 @@ and the data never leaves your phone.
 ## Privacy
 
 Tapcast has no internet permission. Recordings, projects and tap data stay on
-your device. There are no analytics, ads or accounts.
+your device. There are no analytics, ads or accounts. Full
+[privacy policy](https://walimedugu.github.io/tapcast/privacy.html).
 
 ## Build from source
 

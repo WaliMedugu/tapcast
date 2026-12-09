@@ -109,6 +109,16 @@ class NativeBridge {
   Future<bool> isTapTrackingEnabled() async =>
       await _channel.invokeMethod<bool>('isTapTrackingEnabled') ?? false;
 
+  /// True when Google Play installed this copy (GitHub/F-Droid builds return false).
+  Future<bool> installedFromPlay() async =>
+      await _channel.invokeMethod<bool>('installedFromPlay') ?? false;
+
+  /// Opens Tapcast's Play Store page.
+  Future<void> openStoreListing() => _channel.invokeMethod('openStoreListing');
+
+  /// Opens a web page in the user's browser (the app itself has no internet access).
+  Future<void> openUrl(String url) => _channel.invokeMethod('openUrl', {'url': url});
+
   Future<void> openAccessibilitySettings() =>
       _channel.invokeMethod('openAccessibilitySettings');
 

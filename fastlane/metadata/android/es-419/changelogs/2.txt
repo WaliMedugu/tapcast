@@ -1,0 +1,6 @@
+Primera versión en Google Play.
+• Zoom automático en cada toque con movimiento suave
+• Mockups de teléfono, fondos de pantalla y fondos de video
+• Efectos de toque, puntero y cámara frontal
+• Recortar, dividir, velocidad y volumen
+• Exporta hasta 4K 60 fps, sin marca de agua

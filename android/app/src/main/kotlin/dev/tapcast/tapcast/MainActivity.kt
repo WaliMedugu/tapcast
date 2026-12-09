@@ -66,6 +66,41 @@ class MainActivity : FlutterActivity() {
                     mapOf("state" to RecorderService.state, "output" to RecorderService.output),
                 )
                 "isTapTrackingEnabled" -> result.success(TapTrackerService.isEnabled(this))
+                "installedFromPlay" -> {
+                    val installer = try {
+                        if (Build.VERSION.SDK_INT >= 30) {
+                            packageManager.getInstallSourceInfo(packageName).installingPackageName
+                        } else {
+                            @Suppress("DEPRECATION") packageManager.getInstallerPackageName(packageName)
+                        }
+                    } catch (_: Exception) {
+                        null
+                    }
+                    result.success(installer == "com.android.vending")
+                }
+                "openStoreListing" -> {
+                    try {
+                        startActivity(
+                            Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=$packageName"))
+                                .setPackage("com.android.vending"),
+                        )
+                    } catch (_: android.content.ActivityNotFoundException) {
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                android.net.Uri.parse("https://play.google.com/store/apps/details?id=$packageName"),
+                            ),
+                        )
+                    }
+                    result.success(null)
+                }
+                "openUrl" -> {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(call.argument<String>("url")!!)))
+                    } catch (_: android.content.ActivityNotFoundException) {
+                    }
+                    result.success(null)
+                }
                 "openAccessibilitySettings" -> {
                     startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                     result.success(null)

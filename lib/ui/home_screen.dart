@@ -805,13 +805,16 @@ Future<void> explainTapTracking(BuildContext context) async {
     builder: (context) => AlertDialog(
       icon: Icon(LucideIcons600.mousePointerClick, color: context.tap.accent),
       title: Text(tr('taps.title', 'Turn on tap tracking')),
-      content: Text(tr(
-        'taps.body',
-        'Android only shares tap positions with apps you allow in Accessibility settings.\n\nOpen Settings › Accessibility › Installed apps › Tapcast tap tracking, and switch it on. Taps are noted only while you record and stay on this phone.',
-      )),
+      // Prominent disclosure shown before the user is sent to Accessibility settings.
+      content: SingleChildScrollView(
+        child: Text(tr(
+          'taps.disclosure',
+          'Tapcast uses Android\'s Accessibility service for one feature: auto-zoom.\n\nWhat it reads: where on the screen you tap, only while a Tapcast recording is running. It doesn\'t read or store any text, passwords or content from other apps.\n\nHow it\'s used: tap positions are saved next to that recording on this phone so the editor can zoom in on them. They are never sent or shared. Tapcast has no internet access.\n\nIf you agree, Android\'s Accessibility settings open. Switch on "Tapcast tap tracking" there. You can turn it off at any time.',
+        )),
+      ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('common.notNow', 'Not now'))),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('common.openSettings', 'Open settings'))),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('taps.agree', 'I agree'))),
       ],
     ),
   );

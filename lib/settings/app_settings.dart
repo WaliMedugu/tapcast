@@ -36,6 +36,11 @@ class AppSettings extends ChangeNotifier {
   int maxEdge = 1920;
   int countdown = 3;
 
+  /// Successful exports, and how often / when we last asked for a Play rating.
+  int exportsDone = 0;
+  int ratePrompts = 0;
+  int lastRatePromptMs = 0;
+
   bool _loaded = false;
 
   Future<File> _file() async =>
@@ -62,6 +67,9 @@ class AppSettings extends ChangeNotifier {
       fps = m['fps'] is int ? m['fps'] as int : 30;
       maxEdge = m['maxEdge'] is int ? m['maxEdge'] as int : 1920;
       countdown = m['countdown'] is int ? m['countdown'] as int : 3;
+      exportsDone = m['exportsDone'] is int ? m['exportsDone'] as int : 0;
+      ratePrompts = m['ratePrompts'] is int ? m['ratePrompts'] as int : 0;
+      lastRatePromptMs = m['lastRatePromptMs'] is int ? m['lastRatePromptMs'] as int : 0;
     } catch (_) {
       // First launch or unreadable file: keep defaults.
     }
@@ -87,6 +95,9 @@ class AppSettings extends ChangeNotifier {
       'fps': fps,
       'maxEdge': maxEdge,
       'countdown': countdown,
+      'exportsDone': exportsDone,
+      'ratePrompts': ratePrompts,
+      'lastRatePromptMs': lastRatePromptMs,
     }));
   }
 

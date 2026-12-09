@@ -247,6 +247,7 @@ class ExportNotifier extends Notifier<ExportStatus> {
         },
       );
       HapticFeedback.heavyImpact();
+      unawaited(AppSettings.instance.update((s) => s.exportsDone += 1));
       state = ExportStatus(phase: ExportPhase.done, progress: 1, projectId: c.item.id, path: result.path, uri: result.uri);
     } on PlatformException catch (e) {
       state = e.code == 'cancelled'

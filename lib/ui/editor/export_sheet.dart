@@ -7,6 +7,7 @@ import '../../core/model/export_settings.dart';
 import '../../l10n/strings.dart';
 import '../../platform/native_bridge.dart';
 import '../../render/export_job.dart';
+import '../../settings/app_settings.dart';
 import '../../state/providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/skeleton.dart';
@@ -191,5 +192,38 @@ class ExportResultSheet extends ConsumerWidget {
         ]),
       ),
     );
+  }
+}
+
+/// Asks for a Play rating at a good moment: after the 2nd successful export,
+/// at most twice, three weeks apart, and only for copies installed from Play.
+/// The question is neutral (no "do you like it?" gate) per Play's guidance.
+Future<void> maybeAskForRating(BuildContext context) async {
+  final s = AppSettings.instance;
+  const gap = Duration(days: 21);
+  final since = DateTime.now().millisecondsSinceEpoch - s.lastRatePromptMs;
+  if (s.exportsDone < 2 || s.ratePrompts >= 2 || since < gap.inMilliseconds) return;
+  if (!await NativeBridge.instance.installedFromPlay() || !context.mounted) return;
+  await s.update((s) {
+    s.ratePrompts += 1;
+    s.lastRatePromptMs = DateTime.now().millisecondsSinceEpoch;
+  });
+  if (!context.mounted) return;
+  final rate = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: Icon(LucideIcons600.star, color: context.tap.accent),
+      title: Text(tr('rate.title', 'Rate Tapcast')),
+      content: Text(tr('rate.body',
+          'Tapcast is free, with no ads. A rating on Google Play is the best way to help other people find it.')),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('common.notNow', 'Not now'))),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('rate.action', 'Rate on Google Play'))),
+      ],
+    ),
+  );
+  if (rate == true) {
+    await s.update((s) => s.ratePrompts = 99); // never ask again
+    await NativeBridge.instance.openStoreListing();
   }
 }

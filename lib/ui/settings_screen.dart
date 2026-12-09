@@ -11,6 +11,9 @@ import 'home_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/tap_widgets.dart';
 
+/// Public privacy policy (also linked from the Play Store listing).
+const privacyPolicyUrl = 'https://walimedugu.github.io/tapcast/privacy.html';
+
 /// App settings.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -197,11 +200,15 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             const SizedBox(height: 10),
             Text('Tapcast', style: context.type.titleLarge),
             const SizedBox(height: 2),
-            Text(tr('settings.version', 'Version {v}', {'v': '1.0.0'}), style: context.type.bodySmall),
+            Text(tr('settings.version', 'Version {v}', {'v': '1.0.1'}), style: context.type.bodySmall),
             const SizedBox(height: 6),
             TextButton(
               onPressed: () => showLicensePage(context: context, applicationName: 'Tapcast'),
               child: Text(tr('settings.licenses', 'Licences'), style: TextStyle(color: t.textMuted)),
+            ),
+            TextButton(
+              onPressed: () => NativeBridge.instance.openUrl(privacyPolicyUrl),
+              child: Text(tr('settings.privacy', 'Privacy policy'), style: TextStyle(color: t.textMuted)),
             ),
           ]),
         ),

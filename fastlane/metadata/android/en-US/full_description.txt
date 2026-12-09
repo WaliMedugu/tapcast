@@ -1,0 +1,56 @@
+Tapcast is a screen recorder that edits for you. Record your phone screen, and Tapcast zooms in on every spot you tap, frames the recording in a phone mockup on a beautiful background, and exports a polished demo video in seconds. No laptop, no editing skills, no watermark.
+
+Raw screen recordings are hard to watch: the screen is tiny and nobody can see where you tapped. Tapcast is the screen recorder that fixes that automatically, so every app demo video, tutorial and walkthrough looks professionally edited.
+
+<b>AUTO ZOOM ON EVERY TAP</b>
+• Turn on tap tracking and every tap becomes a smooth, cinematic auto zoom
+• Auto zoom works in any app you record
+• Connected zooms glide from one tap to the next without zooming out
+• Six zoom depths from 1.25× to 5×, Focused or Cinematic motion
+• Add, move or remove any zoom on the timeline, or tap the preview to aim it
+
+<b>PHONE MOCKUPS AND BACKGROUNDS</b>
+• Put your screen recording inside a phone mockup: Galaxy S24 Ultra, S25 Ultra, S25, iPhone-style frames or frameless
+• Optional status bar and navigation bar, colour-matched to the app you recorded
+• 12 hand-picked wallpapers, animated video backgrounds, gradients, colours or your own photo
+• Rounded corners, padding and soft shadows for a studio look
+• Drag and pinch the phone right on the canvas
+
+<b>SHOW EVERY TAP</b>
+• Tap effects and an on-screen pointer that follow your finger
+• Viewers always know where to look, perfect for tutorials and how-to videos
+
+<b>SCREEN RECORDER WITH FACECAM</b>
+• Screen recorder with microphone audio
+• Add a webcam bubble from the front camera
+• Countdown, pause and resume, stop from the notification
+• Your music keeps playing while you record
+
+<b>VIDEO EDITOR BUILT FOR SCREEN RECORDINGS</b>
+• Trim, split, delete and change speed
+• Adjust volume, undo and redo
+• Crop and pick an aspect ratio for TikTok, Reels, YouTube Shorts, YouTube, Instagram posts or X
+• Import any video from your gallery and edit it
+
+<b>EXPORT IN HD UP TO 4K</b>
+• 720p, 1080p, 1440p or 4K at up to 60 fps
+• Fast hardware encoding, exports keep running in the background
+• No watermark, ever
+
+<b>MADE FOR</b>
+• App developers making Play Store and App Store app preview videos and demo videos
+• Product and SaaS demo videos, feature announcements and pitch videos
+• Tutorials, how-to videos, tips and walkthroughs
+• TikTok, Reels and Shorts creators showing apps and tricks
+• Bug reports your team can actually follow
+
+<b>PRIVATE BY DESIGN</b>
+• No ads, no account, no sign-up
+• Tapcast has no internet permission: your recordings never leave your phone
+• Open source on GitHub
+
+Tap tracking uses Android's Accessibility service only to note where you tap while a Tapcast recording is running, so auto zoom knows where to go. It doesn't read text, passwords or the content of other apps, and nothing is sent anywhere. It is optional and you can turn it off at any time.
+
+Tapcast is available in English, Español, Français, Deutsch, Italiano, Nederlands, Português (Brasil), Türkçe, Tiếng Việt, 한국어, 日本語, 简体中文 and 繁體中文.
+
+Made by an indie developer. Questions or ideas? Open an issue on GitHub at github.com/WaliMedugu/tapcast.

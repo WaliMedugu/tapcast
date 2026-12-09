@@ -179,7 +179,13 @@ class _EditorScreenState extends ConsumerState<EditorScreen> with SingleTickerPr
     if (c != null) _attach(c);
     ref.listen(exportProvider, (prev, next) {
       if (prev?.phase == next.phase || next.projectId != widget.item.id) return;
-      if (next.phase == ExportPhase.done || next.phase == ExportPhase.failed) ExportResultSheet.show(context);
+      if (next.phase == ExportPhase.failed) ExportResultSheet.show(context);
+      if (next.phase == ExportPhase.done) {
+        // Ask for a rating only after the user has seen a finished video.
+        ExportResultSheet.show(context).then((_) {
+          if (context.mounted) maybeAskForRating(context);
+        });
+      }
     });
     return Scaffold(
       backgroundColor: t.canvas,

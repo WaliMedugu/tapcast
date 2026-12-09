@@ -1,0 +1,54 @@
+Tapcast es un grabador de pantalla que edita por ti. Graba la pantalla de tu teléfono y Tapcast hace zoom automático en cada punto que tocaste, coloca la grabación dentro de un mockup de teléfono sobre un fondo bonito y exporta un video de demostración profesional en segundos. Sin computadora, sin saber editar y sin marca de agua.
+
+Las grabaciones de pantalla normales cuestan verlas: la pantalla es pequeña y nadie ve dónde tocaste. Tapcast es el grabador de pantalla que lo resuelve solo, para que cada video de demostración de apps, tutorial y guía paso a paso se vea editado por un profesional.
+
+<b>ZOOM AUTOMÁTICO EN CADA TOQUE</b>
+• Activa el seguimiento de toques y cada toque se convierte en un zoom suave y cinematográfico
+• El zoom automático funciona en cualquier app que grabes
+• Los zooms conectados se deslizan de un toque al siguiente sin alejarse
+• Seis niveles de zoom, de 1,25× a 5×, con movimiento Enfocado o Cinematográfico
+• Agrega, mueve o quita cualquier zoom en la línea de tiempo
+
+<b>MOCKUP DE TELÉFONO Y FONDOS</b>
+• Pon tu grabación de pantalla dentro de un mockup de teléfono: Galaxy S24 Ultra, S25 Ultra, S25, marcos estilo iPhone o sin marco
+• Barra de estado y de navegación opcionales, del color de la app que grabaste
+• 12 fondos de pantalla, fondos de video animados, degradados, colores o tu propia foto
+• Esquinas redondeadas, márgenes y sombras suaves para un look de estudio
+• Arrastra y pellizca el teléfono directamente en el lienzo
+
+<b>MUESTRA CADA TOQUE</b>
+• Efectos de toque y un puntero que siguen tu dedo
+• Quien mira siempre sabe dónde mirar, ideal para tutoriales
+
+<b>GRABADOR DE PANTALLA CON FACECAM</b>
+• Grabador de pantalla con audio del micrófono
+• Burbuja de la cámara frontal sobre el video
+• Cuenta regresiva, pausar y reanudar, detener desde la notificación
+• Tu música sigue sonando mientras grabas
+
+<b>EDITOR DE VIDEO HECHO PARA GRABACIONES DE PANTALLA</b>
+• Recorta, divide, borra y cambia la velocidad
+• Ajusta el volumen, deshaz y rehaz
+• Recorta y elige la relación de aspecto para TikTok, Reels, YouTube Shorts, YouTube, Instagram o X
+• Importa cualquier video de tu galería y edítalo
+
+<b>EXPORTA EN HD HASTA 4K</b>
+• 720p, 1080p, 1440p o 4K hasta 60 fps
+• Codificación rápida por hardware, la exportación sigue en segundo plano
+• Sin marca de agua, nunca
+
+<b>HECHO PARA</b>
+• Desarrolladores que crean videos de vista previa para Play Store y App Store
+• Videos de demostración de productos y SaaS
+• Tutoriales, consejos y guías paso a paso
+• Creadores de TikTok, Reels y Shorts que muestran apps y trucos
+• Reportes de errores que tu equipo sí puede seguir
+
+<b>PRIVACIDAD ANTE TODO</b>
+• Sin anuncios, sin cuenta, sin registro
+• Tapcast no tiene permiso de internet: tus grabaciones nunca salen del teléfono
+• Código abierto en GitHub
+
+El seguimiento de toques usa el servicio de Accesibilidad de Android solo para anotar dónde tocas mientras hay una grabación de Tapcast en curso, para que el zoom automático sepa a dónde ir. No lee textos, contraseñas ni el contenido de otras apps, y no se envía nada. Es opcional y puedes desactivarlo en cualquier momento.
+
+Hecho por un desarrollador independiente. ¿Preguntas o ideas? Abre un issue en github.com/WaliMedugu/tapcast.

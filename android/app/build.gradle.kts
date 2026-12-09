@@ -26,7 +26,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.tapcast.tapcast"
+        // Keywords in the package name help Play search; it can never change after the first upload.
+        applicationId = "dev.tapcast.screenrecorder"
         // Android 10+: MediaStore relative paths and typed foreground services.
         minSdk = 29
         targetSdk = flutter.targetSdkVersion
@@ -36,6 +37,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // TAPCAST_SHOTS=1 builds a separate copy (empty library) for store screenshots.
+        if (System.getenv("TAPCAST_SHOTS") != null) applicationIdSuffix = ".shots"
     }
 
     signingConfigs {
