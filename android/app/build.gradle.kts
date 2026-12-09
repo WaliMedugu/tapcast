@@ -26,8 +26,7 @@ android {
     }
 
     defaultConfig {
-        // Keywords in the package name help Play search; it can never change after the first upload.
-        applicationId = "dev.tapcast.screenrecorder"
+        applicationId = "com.blueparticle.tapcast"
         // Android 10+: MediaStore relative paths and typed foreground services.
         minSdk = 29
         targetSdk = flutter.targetSdkVersion
