@@ -47,9 +47,9 @@ const Map<int, Map<String, (String, String)>> _captions = {
     'es-419': ('Muestra cada toque', '\npara quien mira'),
   },
   6: {
-    'en-US': ('Trim, speed', '\n& facecam'),
-    'pt-BR': ('Corte, velocidade', '\ne facecam'),
-    'es-419': ('Recorta, velocidad', '\ny facecam'),
+    'en-US': ('Trim, split', '\n& change speed'),
+    'pt-BR': ('Corte, divida', '\ne mude a velocidade'),
+    'es-419': ('Recorta, divide', '\ny cambia la velocidad'),
   },
   7: {
     'en-US': ('Export in 4K', '\nwith no watermark'),
@@ -119,8 +119,13 @@ double _caption(Canvas c, (String, String) caption) {
   return 130 + p.height;
 }
 
-void _image(Canvas c, ui.Image img, Rect dst, double radius) {
-  final src = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
+/// Draws [img] to cover [dst] without distortion; [alignY] picks which part
+/// stays visible when the image is taller than the box (0 = top, 1 = bottom).
+void _image(Canvas c, ui.Image img, Rect dst, double radius, {double alignY = 0}) {
+  final iw = img.width.toDouble(), ih = img.height.toDouble();
+  final scale = math.max(dst.width / iw, dst.height / ih);
+  final sw = dst.width / scale, sh = dst.height / scale;
+  final src = Rect.fromLTWH((iw - sw) / 2, (ih - sh) * alignY, sw, sh);
   c.save();
   c.clipRRect(RRect.fromRectAndRadius(dst, Radius.circular(radius)));
   c.drawImageRect(img, src, dst, Paint()..filterQuality = FilterQuality.high);
@@ -207,7 +212,7 @@ void main() {
             }
             final r = RRect.fromRectAndRadius(card, const Radius.circular(56));
             _shadow(c, r);
-            _image(c, raw, card, 56);
+            _image(c, raw, card, 56, alignY: 1);
             _label(c, _beforeAfter[locale]!.$2, Offset(card.center.dx, top), strong: true);
           } else {
             _phone(c, raw, top);
